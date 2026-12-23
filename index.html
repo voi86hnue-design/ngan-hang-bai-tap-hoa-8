@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngân hàng bài tập AI - Phản ứng hóa học</title>
+<meta name="claude:search" content="Ngân hàng 25 bài tập Khoa học tự nhiên 8 chủ đề Phản ứng hóa học, xây dựng với sự hỗ trợ của trí tuệ nhân tạo. Giáo viên lọc bài tập theo bài học, tiêu chí năng lực và mức độ, chỉnh sửa, thêm hoặc xóa bài tập, ghép câu lệnh cho công cụ AI và xuất phiếu bài tập. Giao diện trắng với dải đỏ, chữ serif cho tiêu đề, giống một trang tra cứu học liệu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5a6168,#a9b6bd);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6cf);--pan:light-dark(#e3ecf0,#18262d);--line:light-dark(#d5dde1,#2a3a42);--card:light-dark(#ffffff,#132027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line)}
+.tab-red{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;margin-top:14px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding:12px 0 16px}
+h1{font-size:clamp(28px,4vw,44px)}
+.sub{color:var(--mut);margin:6px 0 0;max-width:68ch}
+.figs{display:flex;gap:22px}
+.fig b{display:block;font-family:"Source Serif 4",serif;font-size:32px;color:var(--red);line-height:1}
+.fig span{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:4px;overflow-x:auto;border-top:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;font:600 15px Inter,sans-serif;color:var(--mut);cursor:pointer;min-height:44px;flex:none}
+nav button.on{color:var(--ink);border-color:var(--red)}
+main{padding:18px 0 48px}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--pan);padding:12px;margin-bottom:14px}
+label{font-size:13px;color:var(--mut);display:block}
+select,input,textarea{width:100%;font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.btn{font:600 15px Inter,sans-serif;padding:10px 14px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sl{background:var(--slate);border-color:var(--slate);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools .sp{flex:1}
+.mode{display:flex;align-items:center;gap:8px;font-weight:600}
+.mode input{width:22px;height:22px;min-height:0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{border:1px solid var(--line);background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:20px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.chip{background:var(--pan);padding:2px 8px;border-radius:3px}
+.chip.m{background:var(--slate);color:#fff}
+.id{color:var(--red);font-weight:600;font-size:14px}
+.de{margin:0}
+details summary{cursor:pointer;color:var(--slate);font-weight:600;font-size:14px;min-height:32px}
+.hd{background:var(--pan);padding:8px 10px;font-size:15px;margin:6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.pick{display:flex;align-items:center;gap:6px;font-size:14px}
+.pick input{width:20px;height:20px;min-height:0}
+.empty{padding:30px;text-align:center;color:var(--mut);background:var(--pan)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);padding:16px;background:var(--card)}
+.panel h2{font-size:24px;margin-bottom:10px}
+.f{margin-bottom:10px}
+.out{white-space:pre-wrap;background:var(--pan);padding:12px;min-height:180px;font-size:15px}
+.checks{display:flex;flex-wrap:wrap;gap:12px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--ink)}
+.checks input{width:20px;height:20px;min-height:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+th{background:var(--pan)}
+.scroll{overflow-x:auto}
+.sheet{background:#fff;color:#111;padding:28px 32px;border:1px solid var(--line);font-family:"Times New Roman",serif;font-size:17px}
+.sheet h2{font-family:"Times New Roman",serif;text-align:center;font-size:22px}
+.sheet .q{margin:12px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+dialog{border:0;padding:0;max-width:720px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:18px}
+.dlg h2{font-size:24px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tab-red">Khoa học tự nhiên 8</span>
+<div class="top"><div><h1>Ngân hàng bài tập AI: Phản ứng hóa học</h1>
+<p class="sub">Bài tập bối cảnh hóa phát triển năng lực vận dụng kiến thức, kĩ năng, xây dựng theo quy trình năm bước có sự hỗ trợ của trí tuệ nhân tạo. Lọc, chỉnh sửa, ghép câu lệnh và xuất phiếu cho tiết dạy.</p></div>
+<div class="figs"><div class="fig"><b id="nEx">25</b><span>bài tập</span></div><div class="fig"><b>6</b><span>bài học</span></div><div class="fig"><b>3</b><span>tiêu chí</span></div></div></div>
+<nav id="nav"><button data-v="bank" class="on">Bài tập</button><button data-v="prompt">Tạo câu lệnh</button><button data-v="rubric">Tiêu chí và rubric</button><button data-v="sheet">Phiếu bài tập</button></nav>
+</div></header>
+<main class="wrap">
+<section id="v-bank">
+<div class="bar">
+<div><label for="fB">Bài học</label><select id="fB"></select></div>
+<div><label for="fT">Tiêu chí</label><select id="fT"><option value="">Tất cả tiêu chí</option><option value="1">Tiêu chí 1</option><option value="2">Tiêu chí 2</option><option value="3">Tiêu chí 3</option></select></div>
+<div><label for="fM">Mức độ</label><select id="fM"><option value="">Tất cả mức</option><option value="1">Có Mức 1</option><option value="2">Có Mức 2</option><option value="3">Có Mức 3</option><option value="4">Có Mức 4</option></select></div>
+<div><label for="fQ">Tìm kiếm</label><input id="fQ" placeholder="Ví dụ: gas, oresol, túi khí"></div>
+</div>
+<div class="tools">
+<label class="mode"><input type="checkbox" id="edit"> Chế độ chỉnh sửa</label>
+<span class="sp"></span>
+<button class="btn" id="undo" hidden>Hoàn tác xóa</button>
+<button class="btn pri" id="add" hidden>Thêm bài tập</button>
+<span class="note" id="cnt"></span>
+</div>
+<div class="list" id="list"></div>
+</section>
+<section id="v-prompt" hidden>
+<div class="grid2">
+<div class="panel"><h2>Ghép câu lệnh năm thành phần</h2>
+<div class="f"><label for="pB">Bài học</label><select id="pB"></select></div>
+<div class="f"><label for="pR">Vai trò</label><input id="pR" value="Bạn là giáo viên Khoa học tự nhiên lớp 8 giàu kinh nghiệm."></div>
+<div class="f"><label for="pC">Bối cảnh đời sống</label><input id="pC" value="bảo quản thực phẩm trong gia đình"></div>
+<div class="two f"><div><label for="pN">Số bài tập</label><input id="pN" type="number" min="1" max="10" value="1"></div><div><label for="pK">Số câu hỏi nhỏ mỗi bài</label><input id="pK" type="number" min="1" max="6" value="3"></div></div>
+<div class="f"><label>Tiêu chí cần đo</label><div class="checks" id="pT"><label><input type="checkbox" value="1" checked>Tiêu chí 1</label><label><input type="checkbox" value="2">Tiêu chí 2</label><label><input type="checkbox" value="3" checked>Tiêu chí 3</label></div></div>
+<div class="f"><label for="pM">Mức độ hướng tới</label><select id="pM"><option>Mức 1 - 2</option><option selected>Mức 2 - 3</option><option>Mức 3</option><option>Mức 3 - 4</option><option>4 biến thể cho 4 mức độ</option></select></div>
+<div class="f"><label for="pX">Ràng buộc thêm</label><textarea id="pX">Chỉ dùng kiến thức trong yêu cầu cần đạt lớp 8, không dùng công thức vượt cấp; số liệu hợp lí, số mol ra giá trị chẵn; ngôn ngữ gần gũi học sinh 13 - 14 tuổi.</textarea></div>
+</div>
+<div class="panel"><h2>Câu lệnh hoàn chỉnh</h2>
+<div class="out" id="pOut"></div>
+<div class="row" style="margin-top:10px"><button class="btn pri" id="pCopy">Sao chép câu lệnh</button></div>
+<h2 style="margin-top:18px;font-size:20px">Câu lệnh mẫu của bài học</h2>
+<p class="note">Câu lệnh đã dùng để tạo bộ bài tập. Ở chế độ chỉnh sửa, thầy cô có thể sửa và lưu lại.</p>
+<textarea id="pS" readonly></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="pSave" hidden>Lưu câu lệnh mẫu</button><button class="btn" id="pCopy2">Sao chép câu lệnh mẫu</button></div>
+<p class="note">Sau khi công cụ AI trả lời, thầy cô thẩm định theo năm thao tác: kiểm tra tính khoa học, hiệu chỉnh số liệu, biên tập ngôn ngữ, bối cảnh hóa theo lớp mình, gắn mỗi câu hỏi với một chỉ báo; rồi thêm bài tập vào ngân hàng.</p>
+</div></div>
+</section>
+<section id="v-rubric" hidden>
+<div class="panel"><h2>Rubric bốn mức dành cho giáo viên</h2><div class="scroll"><table><thead><tr><th>Tiêu chí</th><th>Mức 1 (1 điểm)</th><th>Mức 2 (2 điểm)</th><th>Mức 3 (3 điểm)</th><th>Mức 4 (4 điểm)</th></tr></thead><tbody id="rub"></tbody></table></div>
+<h2 style="margin-top:20px">Ma trận biến thể phân hóa (ví dụ bài tập “Bảo quản thịt”)</h2><div class="scroll"><table><thead><tr><th>Biến thể</th><th>Tiêu chí</th><th>Mức</th><th>Yêu cầu đối với học sinh</th></tr></thead><tbody id="mat"></tbody></table></div></div>
+</section>
+<section id="v-sheet" hidden>
+<div class="tools"><label class="mode"><input type="checkbox" id="withHd"> Kèm hướng dẫn giải</label><span class="sp"></span>
+<button class="btn" id="sCopy">Sao chép nội dung</button><button class="btn sl" id="sDoc">Tải phiếu (.doc)</button></div>
+<div class="tools"><button class="btn" id="jOut">Xuất dữ liệu ngân hàng (.json)</button><label class="btn" for="jIn" style="display:inline-flex;align-items:center">Nhập dữ liệu (.json)</label><input type="file" id="jIn" accept=".json,application/json" hidden><button class="btn" id="reset">Khôi phục dữ liệu gốc</button></div>
+<div class="sheet" id="sheet"></div>
+</section>
+<p class="note" style="margin-top:24px">Dữ liệu gốc: 25 bài tập của sáng kiến “Ứng dụng trí tuệ nhân tạo xây dựng bài tập phát triển năng lực vận dụng kiến thức, kĩ năng cho học sinh trong dạy học chủ đề Phản ứng hóa học, Khoa học tự nhiên 8”. Chỉnh sửa được lưu riêng cho người dùng; <span id="store">đang lưu trên trình duyệt này</span>.</p>
+</main>
+<dialog id="dlg"><form class="dlg" id="frm" method="dialog">
+<h2 id="dT">Sửa bài tập</h2>
+<div class="two f"><div><label for="eId">Mã bài tập</label><input id="eId" required></div><div><label for="eB">Bài học</label><select id="eB"></select></div><div><label for="eM">Mức độ</label><select id="eM"><option>Mức 1</option><option>Mức 1 - 2</option><option>Mức 2</option><option>Mức 2 - 3</option><option>Mức 3</option><option>Mức 3 - 4</option><option>Mức 4</option></select></div></div>
+<div class="f"><label for="eTi">Tên bối cảnh</label><input id="eTi" required></div>
+<div class="f"><label>Tiêu chí</label><div class="checks" id="eT"><label><input type="checkbox" value="1">Tiêu chí 1</label><label><input type="checkbox" value="2">Tiêu chí 2</label><label><input type="checkbox" value="3">Tiêu chí 3</label></div></div>
+<div class="f"><label for="eDe">Đề bài</label><textarea id="eDe" required></textarea></div>
+<div class="f"><label for="eHd">Hướng dẫn giải</label><textarea id="eHd"></textarea></div>
+<div class="row"><span style="flex:1"></span><button class="btn" value="cancel" type="button" id="eCancel">Hủy</button><button class="btn pri" id="eOk" type="submit">Lưu</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+<script id="seed" type="application/json">{"ex": [{"id": "2.1", "bai": 2, "title": "Tình huống cắm trại", "muc": "Mức 1 - 2", "tc": [1], "de": "Chỉ ra biến đổi vật lí, biến đổi hóa học trong các hành động sau ở buổi cắm trại: (1) Chẻ nhỏ củi; (2) Đốt củi cháy sáng; (3) Nướng thịt chín vàng; (4) Vỉ sắt để quên qua đêm bị gỉ sét. Nêu dấu hiệu giúp em nhận biết.", "hd": "Hành động (1) chỉ làm thay đổi kích thước, hình dạng của củi, không sinh ra chất mới nên là biến đổi vật lí. Các hành động (2), (3), (4) đều tạo ra chất mới (than, tro, khí carbon dioxide; lớp vỏ vàng nâu của thịt; gỉ sắt) nên là biến đổi hóa học; dấu hiệu là có chất mới kèm tỏa nhiệt, phát sáng hoặc đổi màu."}, {"id": "2.2", "bai": 2, "title": "Túi chườm lạnh trong y tế thể thao", "muc": "Mức 2", "tc": [1], "de": "Cầu thủ bị chấn thương được chườm “túi chườm lạnh tự phát”: bóp mạnh để hóa chất bên trong trộn lẫn với nước, túi lạnh toát. Quá trình trong túi là tỏa nhiệt hay thu nhiệt? Ý nghĩa của nó đối với cầu thủ?", "hd": "Quá trình hòa tan ammonium nitrate trong nước lấy nhiệt của môi trường làm nhiệt độ túi giảm mạnh, đây là quá trình thu nhiệt. Ý nghĩa: hạ nhiệt tại chỗ giúp co mạch, giảm sưng nề và giảm đau."}, {"id": "2.3", "bai": 2, "title": "Gói hâm nóng khẩu phần dã chiến", "muc": "Mức 2 - 3", "tc": [1], "de": "Trong các nhiệm vụ thực địa dài ngày, bộ đội thường dùng khẩu phần ăn dã chiến kèm một gói hâm nóng không cần lửa. Khi đổ một ít nước vào gói, các hạt magnesium và sắt bên trong phản ứng, làm nước sôi lên trong vài giây để hâm nóng túi thức ăn. Sự biến đổi trong gói hâm nóng là biến đổi gì? Đó là phản ứng tỏa nhiệt hay thu nhiệt?", "hd": "Là biến đổi hóa học vì có chất mới sinh ra và có khí thoát ra: Mg + 2H₂O → Mg(OH)₂ + H₂. Phản ứng tỏa nhiệt mạnh, nhiệt sinh ra đủ làm nước sôi để hâm nóng thức ăn mà không cần lửa."}, {"id": "2.4", "bai": 2, "title": "Miếng táo bị thâm", "muc": "Mức 3", "tc": [1, 3], "de": "Khi gọt vỏ quả táo và để ngoài không khí một lúc, bề mặt miếng táo chuyển sang màu nâu. Nếu vắt một chút nước cốt chanh lên miếng táo vừa gọt, nó giữ được màu trắng lâu hơn. Sự đổi màu của táo là hiện tượng vật lí hay hóa học? Dấu hiệu nhận biết là gì? Vì sao nước chanh giúp táo lâu thâm?", "hd": "Là biến đổi hóa học: các hợp chất polyphenol trong táo bị oxygen của không khí oxi hóa (có enzyme xúc tác) tạo sản phẩm màu nâu; dấu hiệu là đổi màu và không trở lại trạng thái ban đầu. Nước chanh có tính acid và chứa vitamin C làm chậm quá trình oxi hóa."}, {"id": "3.1", "bai": 3, "title": "Khí CO₂ ở giếng sâu", "muc": "Mức 2 - 3", "tc": [1, 2], "de": "Khí CO₂ (M = 44 g/mol) thường tích tụ dưới đáy giếng hoang. Tính tỉ khối của CO₂ so với không khí. Vì sao người ta phải thả một ngọn nến đang cháy xuống giếng trước khi xuống?", "hd": "d(CO₂/không khí) = 44 : 29 ≈ 1,52, khí CO₂ nặng hơn không khí nên tích tụ ở đáy giếng. Thả nến đang cháy xuống trước: nếu nến tắt chứng tỏ đáy giếng thiếu oxygen, giàu CO₂, tuyệt đối không được xuống."}, {"id": "3.2", "bai": 3, "title": "Rò rỉ khí gas", "muc": "Mức 3", "tc": [2, 3], "de": "Khí gas đun nấu chủ yếu gồm propane (C₃H₈) và butane (C₄H₁₀). Khí gas nặng hay nhẹ hơn không khí? Khi rò rỉ, khí gas bay lên trần nhà hay chìm xuống sàn? Việc bật quạt thông gió đặt sát trần nhà có hiệu quả không?", "hd": "M(C₃H₈) = 44 g/mol, M(C₄H₁₀) = 58 g/mol đều lớn hơn 29 g/mol nên khí gas nặng hơn không khí, khi rò rỉ sẽ chìm sát sàn. Quạt thông gió sát trần không hiệu quả; cần khóa van, mở cửa cho thông thoáng, tuyệt đối không bật, tắt công tắc điện hay đánh lửa."}, {"id": "3.3", "bai": 3, "title": "Thoát hiểm đám cháy", "muc": "Mức 3", "tc": [1, 3], "de": "Trong các đám cháy, phần lớn nạn nhân tử vong do ngạt khí độc carbon monoxide (CO) và khói. Biết M(CO) = 28 g/mol, không khí 29 g/mol, kết hợp với dòng không khí nóng, hãy giải thích vì sao lực lượng cứu hỏa luôn khuyên người dân phải “bò thấp, đi sát mặt sàn” khi thoát hiểm.", "hd": "d(CO/không khí) = 28 : 29 ≈ 0,97, khí CO nhẹ hơn không khí không đáng kể nhưng bị dòng khí nóng của đám cháy đẩy lên cao cùng khói; lớp không khí sạch và mát hơn nằm sát sàn. Bò thấp giúp giảm nguy cơ hít phải khí độc và khói nóng."}, {"id": "3.4", "bai": 3, "title": "Lễ hội bóng bay", "muc": "Mức 3", "tc": [1, 3], "de": "Trước đây người ta hay bơm khí hydrogen (H₂) vào bóng bay; ngày nay người ta chuyển sang dùng helium (He) dù giá đắt hơn. Hãy so sánh tỉ khối của H₂ và He với không khí để giải thích khả năng bay. Vì sao dùng He an toàn hơn H₂?", "hd": "d(H₂/không khí) = 2 : 29 ≈ 0,07; d(He/không khí) = 4 : 29 ≈ 0,14; cả hai đều nhẹ hơn không khí rất nhiều nên bóng bay lên được. H₂ là khí cháy, tạo hỗn hợp nổ với oxygen; He là khí trơ, không cháy nên an toàn hơn."}, {"id": "4.1", "bai": 4, "title": "Nước muối sinh lí", "muc": "Mức 2", "tc": [2], "de": "Tính khối lượng muối NaCl và nước cất cần dùng để pha được 500 gam nước muối sinh lí có nồng độ 0,9%.", "hd": "m(NaCl) = 500 × 0,9% = 4,5 g; m(H₂O) = 500 − 4,5 = 495,5 g. Hòa tan 4,5 g muối tinh khiết vào 495,5 g nước cất."}, {"id": "4.2", "bai": 4, "title": "Phân bón cho hoa lan", "muc": "Mức 2", "tc": [2], "de": "Từ chai dung dịch phân bón NPK có nồng độ 0,5M, cần lấy bao nhiêu mL để pha thành 2 lít dung dịch 0,05M tưới cho hoa lan?", "hd": "n cần có = 2 × 0,05 = 0,1 mol; V dung dịch gốc = 0,1 : 0,5 = 0,2 L = 200 mL. Lấy 200 mL dung dịch gốc rồi thêm nước cho đủ 2 lít."}, {"id": "4.3", "bai": 4, "title": "Pha oresol cho trẻ", "muc": "Mức 3 - 4", "tc": [2, 3], "de": "Một gói oresol có khối lượng 27,9 gam, trên vỏ ghi: “Hòa tan 1 gói vào đúng 1 lít nước đun sôi để nguội”. Coi thể tích dung dịch thay đổi không đáng kể, hãy tính nồng độ khối lượng (gam/lít) của dung dịch pha đúng. Nếu mẹ pha 1 gói vào khoảng 100 mL nước cho bé dễ uống thì nồng độ là bao nhiêu? Việc này có nguy hiểm không?", "hd": "Pha đúng: 27,9 g : 1 L = 27,9 g/L. Pha vào 100 mL: 27,9 : 0,1 = 279 g/L, gấp 10 lần. Dung dịch quá đặc kéo nước từ tế bào ra lòng ruột, làm trẻ mất nước nặng hơn, rất nguy hiểm; phải pha đúng thể tích ghi trên bao bì."}, {"id": "4.4", "bai": 4, "title": "Pha cồn sát khuẩn", "muc": "Mức 3", "tc": [2, 3], "de": "Cồn 70 độ (ethanol 70% về thể tích) có tác dụng sát khuẩn tốt. Em có 1 chai cồn y tế 90 độ (500 mL) và nước tinh khiết. Làm thế nào để pha thành cồn 70 độ dùng rửa tay? (Bỏ qua sự hao hụt thể tích khi pha trộn.)", "hd": "V ethanol = 500 × 90% = 450 mL. Thể tích dung dịch 70% = 450 : 0,7 ≈ 642,9 mL. Cần thêm khoảng 142,9 mL nước tinh khiết."}, {"id": "5.1", "bai": 5, "title": "Nung vôi", "muc": "Mức 2 - 3", "tc": [2], "de": "Lập phương trình hóa học của phản ứng nung đá vôi (CaCO₃). Giải thích vì sao nung 100 kg đá vôi chỉ thu được 56 kg vôi sống. Định luật bảo toàn khối lượng có bị vi phạm không?", "hd": "CaCO₃ → CaO + CO₂ (nhiệt độ). 100 kg CaCO₃ tạo 56 kg CaO và 44 kg CO₂; tổng 100 kg đúng bằng khối lượng ban đầu, định luật không bị vi phạm; phần “hao hụt” là khí CO₂ thoát ra khỏi lò (hệ hở)."}, {"id": "5.2", "bai": 5, "title": "Khí thải từ xăng", "muc": "Mức 3", "tc": [2, 3], "de": "Đốt cháy xăng (octane, C₈H₁₈) sinh ra CO₂ và H₂O. Tổng khối lượng khí thải lớn hơn, nhỏ hơn hay bằng khối lượng xăng đã tiêu thụ? Từ đó em có suy nghĩ gì về lượng khí thải của phương tiện giao thông?", "hd": "2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O. m(xăng) + m(O₂) = m(CO₂) + m(H₂O) nên khí thải lớn hơn khối lượng xăng đúng bằng khối lượng oxygen đã phản ứng; cần hạn chế dùng phương tiện cá nhân, ưu tiên giao thông công cộng."}, {"id": "5.3", "bai": 5, "title": "Đốt bùi nhùi sắt trên cân", "muc": "Mức 3", "tc": [1, 2], "de": "Đặt một cuộn bùi nhùi sắt lên cân điện tử và ghi khối lượng ban đầu. Dùng bật lửa đốt, bùi nhùi cháy sáng tạo thành oxide sắt từ (Fe₃O₄). Trong quá trình cháy, chỉ số trên cân tăng hay giảm? Viết phương trình hóa học và dùng định luật bảo toàn khối lượng để giải thích.", "hd": "3Fe + 2O₂ → Fe₃O₄ (nhiệt độ). Chỉ số cân tăng dần vì m(Fe₃O₄) = m(Fe) + m(O₂), sắt đã kết hợp thêm oxygen của không khí."}, {"id": "5.4", "bai": 5, "title": "Túi khí an toàn ô tô", "muc": "Mức 3", "tc": [2], "de": "Khi ô tô va chạm mạnh, cảm biến kích hoạt sodium azide (NaN₃) dạng rắn phân hủy cực nhanh thành sodium (Na) và giải phóng lượng lớn khí nitrogen (N₂) làm phồng túi khí. Lập phương trình hóa học của phản ứng. Tổng khối lượng N₂ và Na sinh ra có bằng khối lượng NaN₃ ban đầu không?", "hd": "2NaN₃ → 2Na + 3N₂. Trong hệ kín, tổng khối lượng Na và N₂ đúng bằng khối lượng NaN₃ ban đầu; nếu chỉ cân phần chất rắn còn lại thì khối lượng giảm vì N₂ đã đi vào túi khí."}, {"id": "6.1", "bai": 6, "title": "Cồn khô dã ngoại", "muc": "Mức 2 - 3", "tc": [2], "de": "Đốt cháy hoàn toàn 46 gam cồn (C₂H₅OH) khi đi dã ngoại. Tính thể tích khí O₂ cần dùng và thể tích khí CO₂ sinh ra ở điều kiện chuẩn (25 °C, 1 bar).", "hd": "C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O. n(C₂H₅OH) = 1 mol ⇒ n(O₂) = 3 mol, n(CO₂) = 2 mol. V(O₂) = 3 × 24,79 = 74,37 L; V(CO₂) = 2 × 24,79 = 49,58 L."}, {"id": "6.2", "bai": 6, "title": "Không khí trong tàu ngầm", "muc": "Mức 3", "tc": [2, 3], "de": "Tính khối lượng Na₂O₂ cần dùng để hấp thụ hoàn toàn 880 gam khí CO₂ do thủy thủ thở ra trong khoang kín của tàu ngầm, biết phản ứng: 2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂. Phản ứng này có lợi gì cho thủy thủ?", "hd": "n(CO₂) = 880 : 44 = 20 mol ⇒ n(Na₂O₂) = 20 mol ⇒ m = 20 × 78 = 1560 g = 1,56 kg. Phản ứng còn giải phóng 10 mol O₂, vừa hấp thụ khí thải vừa tái tạo dưỡng khí."}, {"id": "6.3", "bai": 6, "title": "Thuốc muối chữa dạ dày", "muc": "Mức 3", "tc": [2, 3], "de": "Người bị viêm loét dạ dày thường có lượng HCl dư thừa. Bác sĩ có thể kê “thuốc muối” chứa NaHCO₃: NaHCO₃ + HCl → NaCl + CO₂ + H₂O. Để trung hòa 0,073 gam HCl dư, cần bao nhiêu gam NaHCO₃? Khí sinh ra có thể gây hiện tượng gì cho người bệnh?", "hd": "n(HCl) = 0,073 : 36,5 = 0,002 mol ⇒ m(NaHCO₃) = 0,002 × 84 = 0,168 g. Khí CO₂ gây ợ hơi, chướng bụng; không nên lạm dụng, dùng theo chỉ định của bác sĩ."}, {"id": "6.4", "bai": 6, "title": "Sự cố tràn acid", "muc": "Mức 3", "tc": [2, 3], "de": "Xe bồn chở sulfuric acid bị lật, khoảng 980 kg H₂SO₄ tràn ra. Đội cứu hộ rắc vôi sống (CaO) để trung hòa: CaO + H₂SO₄ → CaSO₄ + H₂O. Cần ít nhất bao nhiêu kg vôi? Vì sao thực tế phải dùng dư?", "hd": "n(H₂SO₄) = 980 : 98 = 10 kmol ⇒ n(CaO) = 10 kmol ⇒ m(CaO) = 560 kg. Thực tế dùng dư một lượng nhỏ để trung hòa triệt để và kiểm tra lại bằng giấy chỉ thị pH."}, {"id": "7.1", "bai": 7, "title": "Mẹo vặt nhà bếp", "muc": "Mức 2 - 3", "tc": [1], "de": "Bằng kiến thức về tốc độ phản ứng, hãy giải thích: (1) Chẻ nhỏ xương khi hầm; (2) Bảo quản thịt cá trong tủ lạnh; (3) Thêm nước dưa chua cũ khi muối dưa mới; (4) Quạt gió vào bếp than.", "hd": "(1) Tăng diện tích tiếp xúc; (2) nhiệt độ thấp làm giảm tốc độ phản ứng phân hủy; (3) nước dưa chua cung cấp sẵn vi khuẩn lactic, đóng vai trò “men mồi” giúp quá trình lên men nhanh hơn; (4) tăng nồng độ oxygen nên than cháy đượm hơn."}, {"id": "7.2", "bai": 7, "title": "Nhai kĩ thức ăn", "muc": "Mức 2", "tc": [1], "de": "Vì sao nhai kĩ thức ăn lại giúp dạ dày tiêu hóa và hấp thụ dinh dưỡng nhanh hơn, xét dưới góc nhìn tốc độ phản ứng?", "hd": "Nhai kĩ làm thức ăn nhỏ hơn, tăng diện tích tiếp xúc với enzyme trong nước bọt, dịch vị nên tốc độ các phản ứng phân giải tăng."}, {"id": "7.3", "bai": 7, "title": "Thể thao điện tử", "muc": "Mức 3 - 4", "tc": [1, 2], "de": "Trong trận chung kết một giải thể thao điện tử, tuyển thủ cần phản xạ tính bằng mili giây. Giữa các ván, họ thường ăn chuối hoặc uống nước có đường glucose thay vì ăn một bữa no. Việc uống dung dịch glucose tác động thế nào đến “nồng độ” chất tham gia phản ứng tạo năng lượng trong máu và từ đó ảnh hưởng thế nào đến “tốc độ” phục hồi sự tỉnh táo?", "hd": "Glucose dạng dung dịch được hấp thu nhanh vào máu, làm tăng nồng độ chất tham gia phản ứng tạo năng lượng; nồng độ tăng thì tốc độ phản ứng tăng nên năng lượng được cung cấp nhanh. Bữa ăn no cần thời gian tiêu hóa dài nên năng lượng đến chậm."}, {"id": "7.4", "bai": 7, "title": "Bột giặt sinh học", "muc": "Mức 3", "tc": [1, 3], "de": "Bột giặt sinh học chứa enzyme (protease, lipase) giúp phân hủy vết bẩn thức ăn, máu trên quần áo nhanh hơn bột giặt thường. Trên bao bì có cảnh báo: “Không ngâm quần áo trong nước nóng trên 50 °C”. Enzyme đóng vai trò gì? Nhiệt độ cao tác động tích cực hay tiêu cực trong trường hợp này?", "hd": "Enzyme là chất xúc tác sinh học, làm tăng tốc độ phản ứng phân hủy vết bẩn. Trên 50 °C enzyme bị biến tính, mất hoạt tính nên nhiệt độ cao tác động tiêu cực; nên ngâm giặt ở nước ấm vừa phải."}, {"id": "7.5", "bai": 7, "title": "Bình chữa cháy bột khô", "muc": "Mức 2 - 3", "tc": [1, 3], "de": "Trường học thường trang bị bình chữa cháy bột khô (thành phần chính là NaHCO₃ dạng bột siêu mịn). Khi xịt vào đám cháy, bột phân hủy rất nhanh sinh ra khí CO₂ dập lửa. Vì sao phải nghiền hóa chất thành bột siêu mịn? Yếu tố nào ảnh hưởng đến tốc độ phản ứng ở đây?", "hd": "2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O (nhiệt độ). Bột siêu mịn làm tăng mạnh diện tích tiếp xúc nên phản ứng xảy ra gần như tức thời, sinh nhiều CO₂ cách li đám cháy với oxygen. Yếu tố ảnh hưởng: diện tích bề mặt tiếp xúc."}], "les": {"2": {"name": "Bài 2. Phản ứng hóa học", "yc": "Phân biệt biến đổi vật lí, biến đổi hóa học; nhận diện dấu hiệu phản ứng và bản chất tỏa nhiệt, thu nhiệt.", "prompt": "Vai trò: Bạn là giáo viên Khoa học tự nhiên lớp 8. Bối cảnh: dạy chủ đề “Phản ứng hóa học”, nội dung phân biệt biến đổi vật lí và biến đổi hóa học. Nhiệm vụ: soạn 04 bài tập đặt học sinh vào bốn ngữ cảnh thực tiễn khác nhau (cắm trại; y tế, thể thao; quân sự; đời sống thường ngày). Yêu cầu định dạng: mỗi bài gồm phần mô tả tình huống và câu hỏi yêu cầu chỉ ra, giải thích dấu hiệu của biến đổi vật lí hay hóa học, kèm hướng dẫn giải. Ràng buộc: ngôn ngữ phù hợp học sinh lớp 8, bám sát yêu cầu cần đạt của Chương trình GDPT 2018, không dùng kiến thức vượt cấp."}, "3": {"name": "Bài 3. Mol và tỉ khối chất khí", "yc": "Vận dụng tỉ khối để dự đoán đường đi của khí, thiết kế phương án an toàn.", "prompt": "Vai trò: Bạn là giáo viên Khoa học tự nhiên lớp 8. Bối cảnh: dạy nội dung tỉ khối chất khí gắn với an toàn trong đời sống. Nhiệm vụ: viết 04 bài tập thực tiễn về tỉ khối chất khí, tập trung vào ba tình huống: ngạt khí trong không gian hẹp; nguy cơ cháy nổ; bơm bóng bay. Yêu cầu định dạng: mỗi bài gồm tình huống, dữ kiện cần thiết, câu hỏi vận dụng kèm lời giải gợi ý. Ràng buộc: số liệu hợp lí, vừa sức học sinh lớp 8, bám sát yêu cầu cần đạt."}, "4": {"name": "Bài 4. Dung dịch và nồng độ", "yc": "Pha chế dung dịch trong đời sống bằng công thức C% và CM, đánh giá hậu quả khi pha sai.", "prompt": "Vai trò: Bạn là giáo viên Khoa học tự nhiên lớp 8. Bối cảnh: dạy nội dung dung dịch và nồng độ gắn với việc pha chế trong đời sống. Nhiệm vụ: soạn 04 bài toán pha chế trong bốn bối cảnh: nước muối sinh lí, dung dịch oresol cho trẻ, cồn sát khuẩn, dung dịch phân bón. Yêu cầu định dạng: mỗi bài gồm tình huống, dữ kiện, câu hỏi tính toán và một câu hỏi nhận xét hậu quả nếu pha sai nồng độ, kèm lời giải. Ràng buộc: chỉ dùng công thức C% và CM, số liệu vừa sức học sinh lớp 8, không dùng kiến thức vượt cấp."}, "5": {"name": "Bài 5. Định luật bảo toàn khối lượng và phương trình hóa học", "yc": "Lập phương trình hóa học, giải thích sự thay đổi khối lượng trong hệ hở.", "prompt": "Vai trò: Bạn là giáo viên Khoa học tự nhiên lớp 8. Bối cảnh: dạy định luật bảo toàn khối lượng và phương trình hóa học. Nhiệm vụ: viết 04 tình huống thực tiễn áp dụng định luật, trong đó có ít nhất hai tình huống chứa “bẫy nhận thức” về sự thay đổi khối lượng trong hệ hở và một tình huống về túi khí an toàn ô tô. Yêu cầu định dạng: mỗi tình huống gồm bối cảnh, số liệu, câu hỏi yêu cầu lập sơ đồ hoặc phương trình rồi giải thích sự thay đổi khối lượng, kèm hướng dẫn giải. Ràng buộc: bám sát yêu cầu cần đạt, ngôn ngữ phù hợp học sinh lớp 8."}, "6": {"name": "Bài 6. Tính theo phương trình hóa học", "yc": "Tính toán nguyên liệu, dự trù hóa chất cho đời sống và sản xuất.", "prompt": "Vai trò: Bạn là giáo viên Khoa học tự nhiên lớp 8. Bối cảnh: dạy nội dung tính theo phương trình hóa học. Nhiệm vụ: soạn 04 bài toán định lượng trong bốn bối cảnh: nhiên liệu dã ngoại, xử lí không khí trong tàu ngầm, thuốc trung hòa acid dạ dày, xử lí sự cố tràn hóa chất. Yêu cầu định dạng: mỗi bài gồm tình huống, dữ kiện, yêu cầu tính theo phương trình và một câu hỏi về ý nghĩa thực tiễn của kết quả, kèm lời giải. Ràng buộc: số mol ra giá trị chẵn, dùng thể tích mol khí ở điều kiện chuẩn 24,79 L/mol, bám sát yêu cầu cần đạt."}, "7": {"name": "Bài 7. Tốc độ phản ứng và chất xúc tác", "yc": "Kiểm soát nhiệt độ, nồng độ, diện tích tiếp xúc, chất xúc tác để điều chỉnh hiện tượng theo ý muốn.", "prompt": "Vai trò: Bạn là giáo viên Khoa học tự nhiên lớp 8. Bối cảnh: dạy nội dung tốc độ phản ứng và chất xúc tác. Nhiệm vụ: soạn 05 bài tập bối cảnh hóa với các trọng tâm: mẹo nhà bếp, thể thao điện tử, cơ thể người, bột giặt sinh học, bình chữa cháy. Yêu cầu định dạng: mỗi bài gồm tình huống và câu hỏi yêu cầu chỉ ra yếu tố ảnh hưởng đến tốc độ phản ứng, giải thích định tính và đề xuất cách vận dụng, kèm hướng dẫn giải. Ràng buộc: chỉ giải thích định tính bốn yếu tố nồng độ, nhiệt độ, diện tích tiếp xúc, chất xúc tác; không dùng công thức tốc độ hay hệ số Van’t Hoff."}}}</script>
+<script>
+{
+const SEED=JSON.parse(document.getElementById('seed').textContent);
+const KEY='nhbt-pthh-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={ex:SEED.ex.map(e=>({...e})),les:JSON.parse(JSON.stringify(SEED.les))};
+let picked=new Set(),lastDel=null,editing=null,db=null,uid=null;
+const RUB=[['Giải thích hiện tượng thực tiễn bằng kiến thức hóa học','Nhận ra hiện tượng nhưng chưa giải thích hoặc giải thích sai bản chất.','Giải thích được nhưng lúng túng; chưa viết được hoặc viết sai sơ đồ, phương trình.','Giải thích trôi chảy; viết đúng phương trình, vận dụng đúng định luật.','Phân tích sâu bản chất; mở rộng sang hiện tượng tương tự trong bối cảnh mới.'],['Tính toán, mô hình hóa, xử lí số liệu','Không bóc tách được dữ kiện, chọn sai công thức; thiếu đơn vị.','Áp dụng được công thức trong bài quen thuộc; đôi chỗ còn nhầm.','Xử lí tốt dữ kiện thực tế; tính chính xác số mol, khối lượng, nồng độ.','Bóc tách dữ liệu từ bối cảnh phức tạp; lập luận định lượng để dự báo.'],['Đề xuất giải pháp, ra quyết định, ứng xử','Không nêu được giải pháp hoặc giải pháp không có cơ sở, không an toàn.','Nêu được giải pháp cơ bản, chưa gắn với kiến thức hóa học.','Giải pháp hợp lí, an toàn, có cơ sở khoa học; có ý thức bảo vệ sức khỏe, môi trường.','Nhiều giải pháp sáng tạo, so sánh để chọn phương án tối ưu.']];
+const MAT=[['A','Tiêu chí 1','Mức 1 - 2','Cho sẵn dữ kiện và gợi ý; chọn, điền yếu tố làm tăng hay giảm tốc độ phản ứng.'],['B','Tiêu chí 1 và 2','Mức 2 - 3','Giải thích; xử lí bảng số liệu thời gian bảo quản ở các nhiệt độ, diện tích tiếp xúc khác nhau.'],['C','Tiêu chí 3','Mức 3','Tự đề xuất ít nhất hai biện pháp bảo quản và lập luận cơ sở khoa học.'],['D','Tiêu chí 1, 2 và 3','Mức 4','Tình huống mở: thu thập dữ kiện, đề xuất và đánh giá phương án tối ưu, an toàn, thân thiện môi trường.']];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.ex))st=s}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+async function saveRemote(){if(!db||!uid)return;try{await db.doc('data/users/'+uid+'/bank').set({json:JSON.stringify(st),at:Date.now()})}catch(e){}}
+function save(){saveLocal();saveRemote()}
+const lesOpts=(all)=>(all?'<option value="">Tất cả bài học</option>':'')+Object.keys(st.les).map(k=>`<option value="${esc(k)}">${esc(st.les[k].name)}</option>`).join('');
+const mucHas=(m,n)=>{const a=(m.match(/\d/g)||[]).map(Number);if(a.length===2){return n>=a[0]&&n<=a[1]}return a.includes(n)};
+function renderList(){
+ const b=$('#fB').value,t=$('#fT').value,m=$('#fM').value,q=$('#fQ').value.trim().toLowerCase(),ed=$('#edit').checked;
+ const L=st.ex.filter(e=>(!b||String(e.bai)===b)&&(!t||e.tc.includes(+t))&&(!m||mucHas(e.muc,+m))&&(!q||(e.title+' '+e.de+' '+e.hd).toLowerCase().includes(q)));
+ $('#cnt').textContent=L.length+' / '+st.ex.length+' bài tập';$('#nEx').textContent=st.ex.length;
+ $('#list').innerHTML=L.length?L.map(e=>`<article class="card"><div class="meta"><span class="id">Bài tập ${esc(e.id)}</span><span class="chip m">${esc(e.muc)}</span>${e.tc.map(x=>`<span class="chip">Tiêu chí ${x}</span>`).join('')}</div><h3>${esc(e.title)}</h3><p class="note" style="margin:0">${esc((st.les[e.bai]||{}).name||'')}</p><p class="de">${esc(e.de)}</p><details><summary>Hướng dẫn giải</summary><p class="hd">${esc(e.hd)}</p></details><div class="row"><label class="pick"><input type="checkbox" data-pick="${esc(e.id)}" ${picked.has(e.id)?'checked':''}> Chọn vào phiếu</label><span style="flex:1"></span>${ed?`<button class="btn" data-ed="${esc(e.id)}">Sửa</button><button class="btn" data-del="${esc(e.id)}">Xóa</button>`:''}</div></article>`).join(''):'<div class="empty">Không có bài tập phù hợp bộ lọc.</div>';
+ $('#add').hidden=!ed;$('#undo').hidden=!(ed&&lastDel);$('#pSave').hidden=!ed;$('#pS').readOnly=!ed;
+}
+function openEdit(id){
+ editing=id;const e=id?st.ex.find(x=>x.id===id):{id:'',bai:Number($('#fB').value||2),title:'',muc:'Mức 3',tc:[1],de:'',hd:''};
+ $('#dT').textContent=id?'Sửa bài tập '+id:'Thêm bài tập mới';
+ $('#eB').innerHTML=lesOpts(false);$('#eId').value=e.id;$('#eB').value=String(e.bai);$('#eM').value=e.muc;$('#eTi').value=e.title;$('#eDe').value=e.de;$('#eHd').value=e.hd;
+ document.querySelectorAll('#eT input').forEach(c=>c.checked=e.tc.includes(+c.value));
+ $('#dlg').showModal();
+}
+function buildPrompt(){
+ const b=$('#pB').value,L=st.les[b]||{};const tc=[...document.querySelectorAll('#pT input:checked')].map(c=>'Tiêu chí '+c.value);
+ const m=$('#pM').value;
+ $('#pOut').textContent=`${$('#pR').value.trim()}\nTôi đang dạy ${L.name||''} (Khoa học tự nhiên 8, bộ Kết nối tri thức với cuộc sống). Yêu cầu vận dụng trọng tâm: ${(L.yc||'').replace(/\.$/,'').replace(/^./,c=>c.toLowerCase())}.\nHãy viết ${$('#pN').value} bài tập tình huống gắn với bối cảnh ${$('#pC').value.trim()}, mỗi bài gồm ${$('#pK').value} câu hỏi nhỏ, sắp xếp từ dễ đến khó.\nMỗi câu hỏi ghi rõ đo ${tc.length?tc.join(', '):'tiêu chí nào'} và hướng tới ${m}${m.startsWith('4 biến')?' (biến thể mức thấp cho sẵn dữ kiện, gợi ý; biến thể mức cao yêu cầu tự đề xuất và đánh giá giải pháp)':''}. Kèm hướng dẫn giải ngắn gọn và gợi ý chấm theo 4 mức.\nRàng buộc: ${$('#pX').value.trim()}`;
+ $('#pS').value=L.prompt||'';
+}
+function renderSheet(){
+ const w=$('#withHd').checked;const L=st.ex.filter(e=>picked.has(e.id));
+ $('#sheet').innerHTML=`<h2>PHIẾU BÀI TẬP VẬN DỤNG<br>CHỦ ĐỀ PHẢN ỨNG HÓA HỌC, KHOA HỌC TỰ NHIÊN 8</h2><p>Họ và tên: ................................................ Lớp: .............</p>`+(L.length?L.map((e,i)=>`<div class="q"><b>Câu ${i+1} (${esc(e.title)}).</b> ${esc(e.de)}${w?`<br><i>Hướng dẫn: ${esc(e.hd)}</i>`:''}</div>`).join(''):'<p><i>Chưa chọn bài tập nào. Vào mục Bài tập, đánh dấu “Chọn vào phiếu”.</i></p>');
+}
+function sheetText(){return $('#sheet').innerText}
+async function download(name,mime,content){
+ try{const dl=await Promise.race([window.claude?.use?.('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]);if(dl){await dl.save({filename:name,data:new Blob([content],{type:mime})});return}}catch(e){}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(e){toast('Trình duyệt không cho tải tệp, hãy dùng nút Sao chép')}
+}
+function view(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));['bank','prompt','rubric','sheet'].forEach(x=>$('#v-'+x).hidden=x!==v);if(v==='sheet')renderSheet();if(v==='prompt')buildPrompt()}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+['#fB','#fT','#fM','#fQ','#edit'].forEach(s=>$(s).addEventListener('input',renderList));
+$('#list').addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){p.checked?picked.add(p.dataset.pick):picked.delete(p.dataset.pick);return}
+ const d=e.target.closest('[data-del]');if(d){const i=st.ex.findIndex(x=>x.id===d.dataset.del);lastDel={e:st.ex[i],i};st.ex.splice(i,1);picked.delete(d.dataset.del);save();renderList();toast('Đã xóa bài tập '+d.dataset.del);return}
+ const s=e.target.closest('[data-ed]');if(s)openEdit(s.dataset.ed)});
+$('#undo').addEventListener('click',()=>{if(!lastDel)return;st.ex.splice(lastDel.i,0,lastDel.e);lastDel=null;save();renderList();toast('Đã hoàn tác')});
+$('#add').addEventListener('click',()=>openEdit(null));
+$('#eCancel').addEventListener('click',()=>$('#dlg').close());
+$('#frm').addEventListener('submit',e=>{e.preventDefault();const id=$('#eId').value.trim();if(!id)return;
+ if(id!==editing&&st.ex.some(x=>x.id===id)){toast('Mã bài tập đã tồn tại');return}
+ const o={id,bai:Number($('#eB').value),muc:$('#eM').value,title:$('#eTi').value.trim(),tc:[...document.querySelectorAll('#eT input:checked')].map(c=>+c.value),de:$('#eDe').value.trim(),hd:$('#eHd').value.trim()};
+ if(editing){const i=st.ex.findIndex(x=>x.id===editing);st.ex[i]=o;if(picked.delete(editing))picked.add(id)}else st.ex.push(o);
+ st.ex.sort((a,b)=>a.bai-b.bai||a.id.localeCompare(b.id,'vi',{numeric:true}));save();$('#dlg').close();renderList();toast('Đã lưu bài tập '+id)});
+['#pB','#pR','#pC','#pN','#pK','#pM','#pX'].forEach(s=>$(s).addEventListener('input',buildPrompt));$('#pT').addEventListener('change',buildPrompt);
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Đã sao chép')}catch(e){toast('Không sao chép được, hãy bôi đen và sao chép thủ công')}}
+$('#pCopy').addEventListener('click',()=>copy($('#pOut').textContent));$('#pCopy2').addEventListener('click',()=>copy($('#pS').value));
+$('#pSave').addEventListener('click',()=>{st.les[$('#pB').value].prompt=$('#pS').value;save();toast('Đã lưu câu lệnh mẫu')});
+$('#withHd').addEventListener('input',renderSheet);
+$('#sCopy').addEventListener('click',()=>copy(sheetText()));
+$('#sDoc').addEventListener('click',()=>download('Phieu-bai-tap-Phan-ung-hoa-hoc.doc','application/msword','<html><head><meta charset="utf-8"></head><body style="font-family:Times New Roman;font-size:13pt">'+$('#sheet').innerHTML+'<\/body><\/html>'));
+$('#jOut').addEventListener('click',()=>download('ngan-hang-bai-tap.json','application/json',JSON.stringify(st,null,1)));
+$('#jIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!Array.isArray(s.ex))throw 0;st=s;save();renderAll();toast('Đã nhập '+s.ex.length+' bài tập')}catch(x){toast('Tệp không đúng định dạng')}e.target.value=''});
+$('#reset').addEventListener('click',()=>{st={ex:SEED.ex.map(e=>({...e})),les:JSON.parse(JSON.stringify(SEED.les))};picked.clear();save();renderAll();toast('Đã khôi phục dữ liệu gốc')});
+function renderAll(){const v=$('#fB').value;$('#fB').innerHTML=lesOpts(true);$('#fB').value=v;const p=$('#pB').value||'7';$('#pB').innerHTML=lesOpts(false);$('#pB').value=p;renderList();buildPrompt();renderSheet()}
+$('#rub').innerHTML=RUB.map(r=>'<tr>'+r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join('');
+$('#mat').innerHTML=MAT.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+loadLocal();renderAll();
+if(location.hash==='#edit'){ $('#edit').checked=true;renderList()}
+if(['#prompt','#rubric','#sheet'].includes(location.hash))view(location.hash.slice(1));
+(async()=>{try{if(!window.claude?.use)return;const d=await window.claude.use('db');const u=await window.claude.use('user');if(!d||!u)return;uid=await u.id();db=d;
+ const snap=await db.doc('data/users/'+uid+'/bank').get();
+ if(snap.exists&&!snap.metadata?.fromCache){const s=JSON.parse(snap.data().json);if(Array.isArray(s.ex)){st=s;renderAll()}}
+ $('#store').textContent='đồng bộ theo tài khoản Claude của thầy cô';}catch(e){}})();
+}
+</script>
+</body>
+</html>
